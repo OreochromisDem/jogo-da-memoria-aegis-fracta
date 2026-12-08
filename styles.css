@@ -1,0 +1,211 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pedra: #22313a;
+  --pedra-escura: #121b21;
+  --ouro: #d9c27a;
+  --ciano: #b8f7ff;
+  --erro: #ff5a3c;
+  --texto: #eef3f5;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 12px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(31, 155, 184, .35), transparent 55%),
+    linear-gradient(160deg, #1b2a33, #0b1115 80%);
+}
+
+/* ---------- Cabeçalho e placar ---------- */
+.topo { text-align: center; }
+
+.topo h1 {
+  font-size: 2.2rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ouro);
+  text-shadow: 0 0 18px rgba(217, 194, 122, .45);
+}
+
+.topo h1 span {
+  display: block;
+  font-size: .95rem;
+  letter-spacing: .3em;
+  color: var(--ciano);
+}
+
+.subtitulo { margin-top: 6px; opacity: .8; }
+
+.painel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.placar {
+  min-width: 92px;
+  padding: 8px 14px;
+  text-align: center;
+  border: 1px solid rgba(217, 194, 122, .4);
+  border-radius: 8px;
+  background: rgba(18, 27, 33, .7);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.placar .rotulo {
+  display: block;
+  font-size: .7rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.botao {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--pedra-escura);
+  background: linear-gradient(180deg, #f0dc98, var(--ouro));
+  box-shadow: 0 4px 0 #8a7637;
+  transition: transform .1s, box-shadow .1s;
+}
+
+.botao:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a7637; }
+
+/* ---------- Tabuleiro (estrutura do tutorial) ---------- */
+.memory-game {
+  width: 640px;
+  max-width: 100%;
+  height: 640px;
+  display: flex;
+  flex-wrap: wrap;
+  perspective: 1000px;
+}
+
+.memory-card {
+  width: calc(25% - 10px);
+  height: calc(33.333% - 10px);
+  margin: 5px;
+  position: relative;
+  transform: scale(1);
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.4, 1.6, .5, 1);
+  cursor: pointer;
+}
+
+.memory-card:active { transform: scale(.97); }
+
+/* Virar a carta: rotação 3D com leve "salto" */
+.memory-card.flip { transform: rotateY(180deg) scale(1.04); }
+
+.front-face,
+.back-face {
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  position: absolute;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front-face {
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 50% 35%, #34505e, var(--pedra) 70%);
+  border: 2px solid var(--ciano);
+}
+
+.back-face {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .03) 0 6px, transparent 6px 12px),
+    linear-gradient(160deg, #3a4a52, var(--pedra-escura));
+  border: 2px solid rgba(217, 194, 122, .6);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .6);
+}
+
+.memory-card:hover .back-face { border-color: var(--ouro); box-shadow: 0 0 14px rgba(217, 194, 122, .5); }
+
+/* Par encontrado: brilho dourado pulsante */
+.memory-card.par .front-face {
+  border-color: var(--ouro);
+  animation: brilho 1.2s ease-out 1;
+  box-shadow: 0 0 22px rgba(217, 194, 122, .8);
+}
+
+@keyframes brilho {
+  0%   { box-shadow: 0 0 0 rgba(217, 194, 122, 0); }
+  40%  { box-shadow: 0 0 40px rgba(217, 194, 122, 1); }
+  100% { box-shadow: 0 0 22px rgba(217, 194, 122, .8); }
+}
+
+/* Erro: a carta treme e fica avermelhada */
+.memory-card.erro .front-face { border-color: var(--erro); animation: tremer .45s; }
+
+@keyframes tremer {
+  0%, 100% { translate: 0; }
+  20% { translate: -7px; }
+  40% { translate: 7px; }
+  60% { translate: -5px; }
+  80% { translate: 5px; }
+}
+
+/* Embaralhar: as cartas giram enquanto deslizam até a nova posição */
+.memory-card.embaralhando { pointer-events: none; }
+
+/* ---------- Tela de vitória ---------- */
+.vitoria {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 10, 13, .75);
+  backdrop-filter: blur(3px);
+}
+
+.vitoria[hidden] { display: none; }
+
+.vitoria-caixa {
+  padding: 32px 40px;
+  text-align: center;
+  border: 2px solid var(--ouro);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #2a3b44, var(--pedra-escura));
+  box-shadow: 0 0 50px rgba(217, 194, 122, .4);
+  animation: surgir .4s ease-out;
+}
+
+.vitoria-caixa h2 { color: var(--ouro); margin-bottom: 10px; }
+.vitoria-caixa p { margin-bottom: 18px; line-height: 1.5; }
+
+@keyframes surgir { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.rodape { font-size: .8rem; opacity: .55; }
+
+@media (max-width: 560px) {
+  .memory-game { height: 520px; }
+  .front-face, .back-face { padding: 10px; }
+  .topo h1 { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card { transition-duration: .01s; }
+  .memory-card.par .front-face, .memory-card.erro .front-face { animation: none; }
+}

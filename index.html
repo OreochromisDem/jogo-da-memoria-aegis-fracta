@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis Fracta — Memória das Ruínas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Aegis Fracta <span>Memória das Ruínas</span></h1>
+    <p class="subtitulo">Encontre os pares das relíquias antes que o Guardião desperte.</p>
+  </header>
+
+  <section class="painel" aria-label="Placar">
+    <div class="placar"><span class="rotulo">Jogadas</span><span id="jogadas">0</span></div>
+    <div class="placar"><span class="rotulo">Tempo</span><span id="tempo">00:00</span></div>
+    <div class="placar"><span class="rotulo">Pares</span><span id="pares">0/6</span></div>
+    <div class="placar"><span class="rotulo">Recorde</span><span id="recorde">—</span></div>
+    <button id="reiniciar" class="botao" type="button">Embaralhar</button>
+  </section>
+
+  <section class="memory-game" aria-label="Tabuleiro">
+    <div class="memory-card" data-framework="artefato">
+      <img class="front-face" src="img/artefato.svg" alt="Artefato ancestral">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="artefato">
+      <img class="front-face" src="img/artefato.svg" alt="Artefato ancestral">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="guardiao">
+      <img class="front-face" src="img/guardiao.svg" alt="Guardião">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="guardiao">
+      <img class="front-face" src="img/guardiao.svg" alt="Guardião">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="orbe">
+      <img class="front-face" src="img/orbe.svg" alt="Orbe de vida">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="orbe">
+      <img class="front-face" src="img/orbe.svg" alt="Orbe de vida">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="runa">
+      <img class="front-face" src="img/runa.svg" alt="Runa antiga">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="runa">
+      <img class="front-face" src="img/runa.svg" alt="Runa antiga">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="espada">
+      <img class="front-face" src="img/espada.svg" alt="Espada">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="espada">
+      <img class="front-face" src="img/espada.svg" alt="Espada">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="escudo">
+      <img class="front-face" src="img/escudo.svg" alt="Escudo partido (Aegis)">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+    <div class="memory-card" data-framework="escudo">
+      <img class="front-face" src="img/escudo.svg" alt="Escudo partido (Aegis)">
+      <img class="back-face" src="img/verso.svg" alt="Verso da carta">
+    </div>
+  </section>
+
+  <div id="vitoria" class="vitoria" hidden>
+    <div class="vitoria-caixa" role="dialog" aria-modal="true" aria-labelledby="vitoria-titulo">
+      <h2 id="vitoria-titulo">Artefato ativado!</h2>
+      <p id="vitoria-texto"></p>
+      <button id="jogar-novamente" class="botao" type="button">Jogar novamente</button>
+    </div>
+  </div>
+
+  <footer class="rodape">Projeto Integrado I — Jogos Digitais · HTML5, CSS3 e JavaScript puro</footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
