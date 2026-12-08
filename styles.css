@@ -23,8 +23,9 @@ body {
   font-family: "Segoe UI", Tahoma, sans-serif;
   color: var(--texto);
   background:
-    radial-gradient(circle at 50% 0%, rgba(31, 155, 184, .35), transparent 55%),
-    linear-gradient(160deg, #1b2a33, #0b1115 80%);
+    linear-gradient(180deg, rgba(11, 17, 21, .15) 0, rgba(11, 17, 21, .85) 260px, #0b1115 420px),
+    url("img/ceu.jpg") center top / 1600px auto no-repeat,
+    #0b1115;
 }
 
 /* ---------- Cabeçalho e placar ---------- */
@@ -120,7 +121,8 @@ body {
 .back-face {
   width: 100%;
   height: 100%;
-  padding: 18px;
+  padding: 8px;
+  object-fit: contain;
   position: absolute;
   border-radius: 10px;
   backface-visibility: hidden;
@@ -134,9 +136,12 @@ body {
 }
 
 .back-face {
+  padding: 30px;
   background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, .03) 0 6px, transparent 6px 12px),
-    linear-gradient(160deg, #3a4a52, var(--pedra-escura));
+    linear-gradient(180deg, rgba(18, 27, 33, .35), rgba(18, 27, 33, .85) 75%),
+    url("img/pilar.png") center 85% / 45% auto no-repeat,
+    url("img/ceu.jpg") center 30% / auto 160% no-repeat,
+    var(--pedra-escura);
   border: 2px solid rgba(217, 194, 122, .6);
   box-shadow: inset 0 0 18px rgba(0, 0, 0, .6);
 }

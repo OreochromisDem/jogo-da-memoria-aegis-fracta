@@ -99,7 +99,9 @@ function shuffle(animar = true) {
     card.style.order = randomPos;
   });
 
-  if (!animar || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!animar || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+
+  const animacoes = [];
 
   cards.forEach((card, i) => {
     const de = antes.get(card);
@@ -118,7 +120,11 @@ function shuffle(animar = true) {
       { duration: 700, delay: i * 35, easing: 'cubic-bezier(.5, 0, .3, 1.3)' }
     );
     animacao.onfinish = () => card.classList.remove('embaralhando');
+    animacoes.push(animacao.finished);
   });
+
+  // resolve quando todas as cartas chegam ao novo lugar
+  return Promise.all(animacoes);
 }
 
 // ---------- Placar, cronômetro e recorde ----------
@@ -202,8 +208,7 @@ function reiniciar() {
 
   // espera as cartas desvirarem antes de embaralhar
   setTimeout(() => {
-    shuffle(true);
-    setTimeout(() => { lockBoard = false; }, 800);
+    shuffle(true).then(() => { lockBoard = false; });
   }, haviaCartaVirada ? 600 : 0);
 }
 
@@ -215,5 +220,9 @@ document.getElementById('jogar-novamente').addEventListener('click', reiniciar);
   shuffle(false);
   mostrarRecorde();
   cards.forEach(card => card.addEventListener('click', flipCard));
-  window.addEventListener('load', () => shuffle(true));
+  // o tabuleiro fica travado até a animação inicial terminar
+  lockBoard = true;
+  window.addEventListener('load', () => {
+    shuffle(true).then(() => { lockBoard = false; });
+  });
 })();

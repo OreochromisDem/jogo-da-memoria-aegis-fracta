@@ -10,16 +10,16 @@ desenvolvido no semestre anterior.
 
 ## Como jogar
 
-Abra o `index.html` no navegador. Clique em duas cartas por vez: se forem iguais,
-ficam viradas e brilham; se forem diferentes, tremem e voltam. Vence quem reunir
-as seis relíquias com menos jogadas.
+Jogue on-line em https://oreochromisdem.github.io/jogo-da-memoria-aegis-fracta/ ou abra o
+`index.html` no navegador. Clique em duas cartas por vez: se forem iguais, ficam viradas e
+brilham; se forem diferentes, tremem e voltam. Vence quem reunir os seis pares com menos jogadas.
 
 ## O que foi personalizado
 
 | Item | Tutorial | Esta versão |
 |---|---|---|
-| Imagens | logos de frameworks | 6 relíquias e o verso desenhados em SVG próprio (artefato, guardião, orbe de vida, runa, espada e escudo partido) |
-| Cores | azul | pedra escura, dourado e ciano das ruínas do Aegis Fracta |
+| Imagens | logos de frameworks | os modelos 3D do Aegis Fracta renderizados no Blender: a heroína Aiko, o artefato ancestral, a espada e os três guardiões (comum, chefe e atirador), cada um com sua textura e pose de animação do jogo |
+| Cores e fundo | azul | o céu do skybox do jogo no topo da página e no verso das cartas, o pilar das ruínas no verso, e uma paleta de pedra escura, dourado e ciano |
 | Virar carta | `rotateY(180deg)` | `rotateY` com leve salto (curva `cubic-bezier`) e aumento de 4% |
 | Acerto | carta fica virada | brilho dourado pulsante |
 | Erro | carta desvira | carta treme e fica com borda vermelha antes de desvirar |
@@ -32,5 +32,9 @@ as seis relíquias com menos jogadas.
 index.html   marcação do tabuleiro e do placar
 styles.css   aparência, virada 3D e animações
 scripts.js   lógica do jogo (flipCard, checkForMatch, disableCards, unflipCards, resetBoard, shuffle)
-img/         imagens SVG das cartas
+img/         renders dos modelos, céu, pilar e emblema do verso
 ```
+
+## Créditos da arte
+
+Modelos, texturas e animações vêm do projeto [Aegis Fracta](https://github.com/OreochromisDem/AegisFracta). O céu é do pacote gratuito *Fantasy Skybox FREE*, usado no mesmo projeto.
